@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blue Planet Rescue</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud" aria-label="Game information">
+      <div>
+        <p class="eyebrow">Ocean Cleanup Game</p>
+        <h1>Blue Planet Rescue</h1>
+      </div>
+      <button id="languageButton" class="language-button" type="button">TH</button>
+      <div class="stats">
+        <div class="stat player-stat p1"><span>P1 Score</span><strong id="scoreP1">0</strong></div>
+        <div class="stat player-stat p1"><span>P1 Health</span><strong id="livesP1">&hearts; &hearts; &hearts; &hearts; &hearts;</strong></div>
+        <div class="stat player-stat p2"><span>P2 Score</span><strong id="scoreP2">0</strong></div>
+        <div class="stat player-stat p2"><span>P2 Health</span><strong id="livesP2">&hearts; &hearts; &hearts; &hearts; &hearts;</strong></div>
+        <div class="stat"><span data-i18n="powerLabel">Power-up</span><strong id="powerStatus">-</strong></div>
+      </div>
+    </section>
+    <section class="play-area" aria-label="Game play area">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <button id="pauseButton" class="pause-button" type="button">Pause</button>
+      <button id="quickRestartButton" class="quick-restart-button" type="button">Restart</button>
+      <button id="expandButton" class="expand-button" type="button">Expand</button>
+      <div id="message" class="message">
+        <div class="start-card">
+          <div class="start-otter" aria-hidden="true">&#129446;</div>
+          <h2>Ready to rescue the ocean?</h2>
+          <p>Help the otters clean the ocean! P1 uses A/W/D. P2 uses arrow keys. Collect more trash to win.</p>
+          <div class="mode-select" aria-label="Game mode">
+            <button class="mode-button active" type="button" data-mode="solo">1 Player</button>
+            <button class="mode-button" type="button" data-mode="duo">2 Players</button>
+            <button class="mode-button" type="button" data-mode="bot">Play vs Bot</button>
+          </div>
+          <button id="restartButton" class="center-start" type="button">Start Game</button>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Mobile controls">
+        <button class="touch-button" type="button" data-control="ArrowLeft" aria-label="Move left">&#9664;</button>
+        <button class="touch-button jump" type="button" data-control="ArrowUp" aria-label="Jump">&#9650;</button>
+        <button class="touch-button" type="button" data-control="ArrowRight" aria-label="Move right">&#9654;</button>
+      </div>
+    </section>
+    <section class="guide" aria-label="How to play">
+      <div><strong data-i18n="guideTrashTitle">Collect Trash</strong><span data-i18n="guideTrashText">Gain score and build combos.</span></div>
+      <div><strong data-i18n="guideOxygenTitle">Oxygen</strong><span data-i18n="guideOxygenText">Restore health up to 5 hearts.</span></div>
+      <div><strong data-i18n="guideShieldTitle">Shield</strong><span data-i18n="guideShieldText">Blocks one fish or shark hit.</span></div>
+      <div><strong data-i18n="guideNetTitle">Net</strong><span data-i18n="guideNetText">Pulls trash toward the otter.</span></div>
+      <div><strong data-i18n="guideOceanTitle">Clean Ocean</strong><span data-i18n="guideOceanText">The sea improves every 30 pieces.</span></div>
+      <div><strong data-i18n="guideMissionTitle">Mission</strong><span data-i18n="guideMissionText">Collect 120 pieces to win.</span></div>
+      <div><strong data-i18n="guideWhaleTitle">Whale Gifts</strong><span data-i18n="guideWhaleText">A big smiling whale drops power-ups.</span></div>
+      <div><strong data-i18n="guideFishTitle">Fish Hit</strong><span data-i18n="guideFishText">Lose 1 heart.</span></div>
+      <div><strong data-i18n="guideJumpTitle">Double Jump</strong><span data-i18n="guideJumpText">W / up arrow / jump button.</span></div>
+      <div><strong data-i18n="guideSharkTitle">Shark Hit</strong><span data-i18n="guideSharkText">Lose 2 hearts.</span></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
